@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head><!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Input Form</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --maxw: 760px;
+      --label-w: 130px;
+      --gap: 12px;
+      --accent: #2b6cb0;
+      --muted: #666;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    body{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+      margin:0;
+      background:#f6f7f9;
+      color:#222;
+    }
+    .card{
+      width:100%;
+      max-width:var(--maxw);
+      background: #fff;
+      padding:28px;
+      box-shadow:0 6px 25px rgba(20,20,40,0.08);
+      border-radius:8px;
+      box-sizing:border-box;
+    }
+    h1{
+      text-align:center;
+      margin:0 0 18px 0;
+      font-size:28px;
+      font-weight:600;
+    }
+    form{
+      display:grid;
+      gap:var(--gap);
+      align-items:center;
+    }
+    .row{
+      display:flex;
+      gap:var(--gap);
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    label{
+      width:var(--label-w);
+      font-size:14px;
+      color:var(--muted);
+    }
+    input[type="text"],
+    input[type="password"],
+    select{
+      flex:1 1 240px;
+      padding:8px 10px;
+      border:1px solid #ccc;
+      border-radius:4px;
+      font-size:14px;
+    }
+    .small{
+      width:auto;
+      margin-left: var(--label-w);
+    }
+    .inline-group{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .checkbox-list, .checkbox-list label{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      margin-right:12px;
+      cursor:pointer;
+      user-select:none;
+    }
+    .actions{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-top:6px;
+      margin-left: var(--label-w);
+    }
+    button{
+      padding:8px 14px;
+      border:1px solid #2b6cb0;
+      background:var(--accent);
+      color:#fff;
+      border-radius:4px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    button[type="button"]{
+      background:#fff;
+      color:var(--accent);
+      border-color:#cfe3f7;
+    }
+    .output{
+      margin-top:18px;
+      padding:12px;
+      border-radius:6px;
+      border:1px dashed #d0d7df;
+      background:#fbfdff;
+      color:#1d2939;
+      font-size:14px;
+    }
+
+    @media (max-width:640px){
+      label{ width:100%; }
+      .row{ flex-direction:column; align-items:stretch; }
+      .actions{ margin-left:0; }
+      .small { margin-left:0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div style="color:#2b6cb0;font-weight:600;margin-bottom:6px;">Output:</div>
+    <h1>Input Form</h1>
+
+    <form id="inputForm" onsubmit="return handleSubmit(event)">
+      <!-- First Row -->
+      <div class="row">
+        <label for="firstName">First Name:</label>
+        <input id="firstName" name="firstName" type="text" placeholder="First name" />
+        <label for="lastName" style="width:90px;margin-left:8px;">Last Name:</label>
+        <input id="lastName" name="lastName" type="text" placeholder="Last name" />
+      </div>
+
+      <!-- Second Row -->
+      <div class="row">
+        <label for="username">User Name:</label>
+        <input id="username" name="username" type="text" placeholder="Username" />
+        <label for="password" style="width:90px;margin-left:8px;">Password:</label>
+        <input id="password" name="password" type="password" placeholder="Password" />
+      </div>
+
+      <!-- Gender -->
+      <div class="row">
+        <label>Gender</label>
+        <div class="inline-group">
+          <label><input type="radio" name="gender" value="Male" checked /> Male</label>
+          <label><input type="radio" name="gender" value="Female" /> Female</label>
+        </div>
+      </div>
+
+      <!-- Religion -->
+      <div class="row">
+        <label>Religion</label>
+        <div class="inline-group">
+          <label class="checkbox-list"><input type="checkbox" name="religion" value="Muslim" /> Muslim</label>
+          <label class="checkbox-list"><input type="checkbox" name="religion" value="Others" /> Others</label>
+        </div>
+      </div>
+
+      <!-- Expertise -->
+      <div class="row">
+        <label>IT Expert</label>
+        <div class="inline-group">
+          <label class="checkbox-list"><input type="checkbox" name="expertise" value="Hardware Expert" /> Hardware Expert</label>
+          <label class="checkbox-list"><input type="checkbox" name="expertise" value="Software Expert" /> Software Expert</label>
+          <label class="checkbox-list"><input type="checkbox" name="expertise" value="Graphic Designer" /> Graphic Designer</label>
+          <label class="checkbox-list"><input type="checkbox" name="expertise" value="Network Expert" /> Network Expert</label>
+        </div>
+      </div>
+
+      <!-- Department + Submit -->
+      <div class="row">
+        <label for="department">Select DepartMent</label>
+        <select id="department" name="department">
+          <option value="CIS" selected>CIS</option>
+          <option value="CSE">CSE</option>
+          <option value="EEE">EEE</option>
+          <option value="ME">ME</option>
+          <option value="BBA">BBA</option>
+        </select>
+
+        <div class="actions small">
+          <button type="submit">Submit</button>
+          <button type="button" onclick="clearOutput()">Clear</button>
+        </div>
+      </div>
+    </form>
+
+    <div id="outputBox" class="output" aria-live="polite">
+      Fill the form and click Submit to see output here.
+    </div>
+  </div>
+
+  <script>
+    function handleSubmit(e){
+      e.preventDefault();
+      const form = document.getElementById('inputForm');
+      const data = new FormData(form);
+
+      // collect single values
+      const firstName = data.get('firstName') || '';
+      const lastName  = data.get('lastName')  || '';
+      const username  = data.get('username')  || '';
+      const password  = data.get('password')  || '';
+      const gender    = data.get('gender')    || '';
+
+      // collect checkboxes (religion and expertise) - may appear multiple times
+      const religions = [];
+      for (const v of form.querySelectorAll('input[name="religion"]:checked')){
+        religions.push(v.value);
+      }
+      const expertise = [];
+      for (const v of form.querySelectorAll('input[name="expertise"]:checked')){
+        expertise.push(v.value);
+      }
+      const department = data.get('department') || '';
+
+      // create output text (password masked)
+      const out = [
+        `<strong>First Name:</strong> ${escapeHtml(firstName)}`,
+        `<strong>Last Name:</strong> ${escapeHtml(lastName)}`,
+        `<strong>Username:</strong> ${escapeHtml(username)}`,
+        `<strong>Password:</strong> ${password ? '●'.repeat(Math.min(8, password.length)) : '(empty)'}`,
+        `<strong>Gender:</strong> ${escapeHtml(gender)}`,
+        `<strong>Religion:</strong> ${escapeHtml(religions.join(', ') || '(none)')}`,
+        `<strong>Expertise:</strong> ${escapeHtml(expertise.join(', ') || '(none)')}`,
+        `<strong>Department:</strong> ${escapeHtml(department)}`
+      ];
+
+      document.getElementById('outputBox').innerHTML = out.join('<br>');
+      return false;
+    }
+
+    function clearOutput(){
+      document.getElementById('outputBox').textContent = 'Fill the form and click Submit to see output here.';
+      document.getElementById('inputForm').reset();
+    }
+
+    function escapeHtml(s){
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
+
+<body>
+    
+</body>
+</html>
